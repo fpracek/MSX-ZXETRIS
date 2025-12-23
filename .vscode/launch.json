@@ -1,0 +1,27 @@
+{
+    "rootFolder": "${workspaceFolder}",
+      "version": "0.1.0",
+      "configurations": [
+        {
+          "type": "emulicious-debugger",
+          "request": "launch",
+          "name": "ZXetris (Emolicious)",
+          "program": "${workspaceFolder}/out/zxetris.rom",
+          "preLaunchTask": "buildZXetris_sjasm", 
+          "port": 58870,
+          "system": "msx",
+          "stopOnEntry": false,
+          "additionalSrcFolders": "${workspaceFolder}/src ${workspaceFolder}/inc"
+        },
+        {
+          "name": "ZXetris (openMSX)",
+          "type": "node",           
+          "request": "launch",
+          "preLaunchTask": "prepareAndBuild",  // <--- nome esatto del task
+          "args": [],
+          "cwd": "${workspaceFolder}",
+          "program": "false"
+        }
+      ]
+    }
+    

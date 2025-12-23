@@ -1,0 +1,8 @@
+[
+    {
+      "key": "ctrl+shift+r",               // La combinazione che preferisci
+      "command": "workbench.action.tasks.runTask",
+      "args": "prepareAndBuild",                 // Deve corrispondere al label del task
+      "when": "workspaceFolder != ''"      // Facoltativo: limita a progetti aperti
+    }
+  ]

@@ -1,0 +1,95 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "buildZXetris_sjasm",
+        "type": "shell",
+        "command": "cmd",
+        "args": [
+          "/C",
+          "sjasm.exe -s -i${workspaceFolder}/INC ${workspaceFolder}/SRC/zxetris.asm ${workspaceFolder}/out/zxetris.rom"
+        ],
+        "problemMatcher": [],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "buildZXetris",
+        "type": "shell",
+        "command": "sjasmplus",
+        "args": [
+          "--inc=./inc",
+          "--sld=${workspaceFolder}/out/zxetris.sld",
+          "--fullpath",
+          "--lst=${workspaceFolder}/out/zxetris.lst",
+          "--sym=${workspaceFolder}/out/zxetris.sym",
+          "--raw=${workspaceFolder}/out/zxetris.rom",
+          "./src/zxetris.asm"
+        ],
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "prepareAndBuild",
+        "dependsOn": [
+          "killOpenMSX",
+          "buildZXetris_sjasm", //"buildZXetris",
+          "launchOpenMSX",
+          "loadSymbols"
+        ],
+        "dependsOrder": "sequence",
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "loadSymbols",
+        "type": "shell",
+        "command": "cmd",
+        "args": [
+          "/C",
+          "curl --data @loadsym.txt http://localhost:8366 || exit /B 0"
+        ],
+        "problemMatcher": [],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "killOpenMSX",
+        "type": "shell",
+        "command": "cmd",
+        "args": [
+          "/C",
+          "taskkill /IM openmsx.exe /F || exit /B 0"
+        ],
+        "problemMatcher": [],
+        "options": {
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/C"
+            ]
+          }
+        }
+      },
+      {
+        "label": "launchOpenMSX",
+        "type": "shell",
+        "command": "E:\\Dropbox\\FAUSTO\\SVILUPPI\\MSX\\EMULATORI\\openMSX\\openMSX.exe",
+        "args": [
+          "-machine",
+          "Sony_HB-75P",
+          "-cart",
+          "${workspaceFolder}/out/zxetris.rom"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      }
+    ]
+  }
+  
